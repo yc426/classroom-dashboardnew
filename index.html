@@ -48,15 +48,16 @@
 
     const STORAGE_KEY = 'classroom_dashboard_local_v1';
     const LOGIN_KEY = 'classroom_dashboard_admin_login';
-    // 云同步配置：创建 Firebase 项目后，把 Firebase 控制台提供的配置粘贴到这里。
-    const CLOUD_CONFIG = {
-      apiKey: '请填写 Firebase apiKey',
-      authDomain: '请填写 Firebase authDomain',
-      databaseURL: '请填写 Firebase Realtime Database URL',
-      projectId: '请填写 Firebase projectId',
-      storageBucket: '请填写 Firebase storageBucket',
-      messagingSenderId: '请填写 Firebase messagingSenderId',
-      appId: '请填写 Firebase appId'
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyCv3_bvcY5xFYrA3EU__hxYpXMCPqNagtk"
+      authDomain: "classroom-ce7ee.firebaseapp.com",
+      databaseURL: "https://classroom-ce7ee-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId:  "classroom-ce7ee",
+      storageBucket: "classroom-ce7ee.firebasestorage.app",
+      messagingSenderId:  "989042720541",
+      appId:  "1:989042720541:web:13d919440949b0274febf4",
+      measurementId: "G-Q4RXFRDKNY"
     };
     const CLOUD_PATH = 'classroom/default';
     const isCloudConfigured = () => Boolean(window.firebase && CLOUD_CONFIG.apiKey && !CLOUD_CONFIG.apiKey.includes('请填写') && CLOUD_CONFIG.databaseURL && !CLOUD_CONFIG.databaseURL.includes('请填写'));
