@@ -194,20 +194,36 @@
       return {
         settings:{className:'七年级（3）班',subtitle:'每天进步一点点，做更好的自己',password:'123456',country:'马来西亚',city:'吉隆坡 Kuala Lumpur',lat:3.1390,lon:101.6869,footer:'请保持教室整洁，带齐学习用品，按时完成作业。'},
         duties:{monday:[{name:'张同学',task:'扫地'},{name:'李同学',task:'擦黑板'}],tuesday:[{name:'王同学',task:'整理讲台'}],wednesday:[],thursday:[],friday:[],saturday:[],sunday:[]},
-        assignmentsByDate:{[today]:[{id:uid(),subject:'数学',content:'完成练习册第45页第1—8题',due:'今天放学前'}]},
+        assignmentsByDate:{[today]:[]},
         unsubmittedByDate:{[today]:[]},
         exams:[{id:uid(),name:'期末考试',date:new Date(Date.now()+30*86400000).toISOString().slice(0,10)}],
         schedules:{monday:[{id:uid(),period:'第1节',subject:'语文',start:'08:00',end:'08:45'},{id:uid(),period:'第2节',subject:'数学',start:'08:55',end:'09:40'},{id:uid(),period:'第3节',subject:'英语',start:'10:00',end:'10:45'},{id:uid(),period:'第4节',subject:'体育',start:'10:55',end:'11:40'}],tuesday:[],wednesday:[],thursday:[],friday:[],saturday:[],sunday:[]},
-        notices:[{id:uid(),title:'温馨提示',content:'明天早读提前10分钟到教室，请同学们按时到校。',level:'orange',createdAt:nowIso(),expiresAt:'',pinned:true}],
+        notices:[],
         weather:{temperature:'--',description:'等待获取',high:'--',low:'--',updatedAt:'',city:'吉隆坡 Kuala Lumpur'},
         history:{assignments:[],notices:[]},updatedAt:nowIso()
       };
-    };
-    const mergeData = (base, saved) => {
-      if(!saved || typeof saved !== 'object') return base;
-      const result = {...base,...saved,settings:{...base.settings,...(saved.settings||{})},weather:{...base.weather,...(saved.weather||{})},history:{...base.history,...(saved.history||{})}};
-      ['duties','assignmentsByDate','unsubmittedByDate','schedules'].forEach(k => result[k] = {...(base[k]||{}),...(saved[k]||{})});
-      ['exams','notices'].forEach(k => result[k] = Array.isArray(saved[k]) ? saved[k] : base[k]);
+const mergeData = (base, saved) => {
+  if (!saved || typeof saved !== 'object') return base;
+
+  const result = {
+    ...base,
+    ...saved
+  };   
+
+const oldToday = todayKey();
+
+result.assignmentsByDate[oldToday] =
+  (result.assignmentsByDate[oldToday] || []).filter(item =>
+    !(item.subject === '数学' &&
+      item.content === '完成练习册第45页第1—8题' &&
+      item.due === '今天放学前')
+  );
+
+result.notices =
+  (result.notices || []).filter(item =>
+    !(item.title === '温馨提示' &&
+      item.content === '明天早读提前10分钟到教室，请同学们按时到校。')
+  );
       return result;
     };
     let data = loadData();
